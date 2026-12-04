@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Raleway", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-cream: #faf5ee;
+  --color-paper: #f2e9dc;
+  --color-sand: #e6d8c3;
+  --color-espresso: #24170f;
+  --color-roast: #3b271a;
+  --color-bark: #6b4c35;
+  --color-caramel: #c0925a;
+  --color-gold: #d6aa6c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-roast);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-caramel);
+  color: white;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+.kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes steam {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { transform: translateY(-26px) scaleX(1.6); opacity: 0; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--color-caramel);
+  background: var(--color-caramel);
+  color: white;
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--color-caramel);
+}
+.btn-ghost {
+  background: transparent;
+  color: white;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.btn-ghost:hover {
+  background: white;
+  color: var(--color-espresso);
+  border-color: white;
+}
+.btn-dark {
+  background: var(--color-espresso);
+  border-color: var(--color-espresso);
+}
+.btn-dark:hover {
+  background: transparent;
+  color: var(--color-espresso);
+}
+
+.dotted-leader {
+  flex: 1;
+  border-bottom: 2px dotted rgba(107, 76, 53, 0.35);
+  transform: translateY(-5px);
+}
+
+.map-filter {
+  filter: sepia(0.6) saturate(0.8) contrast(0.95);
+}
